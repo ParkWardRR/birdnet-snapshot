@@ -9,7 +9,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/birdnet-snapshot .
 
-FROM docker.io/chromedp/headless-shell:157.0.8103.15
+FROM docker.io/chromedp/headless-shell:159.0.8154.13
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="birdnet-snapshot" \
       org.opencontainers.image.description="Publish a read-only snapshot of a BirdNET-Go web UI to a CDN" \
